@@ -1,11 +1,96 @@
-<h1 align="center">Subscription Tracker</h1>
-<h3 align="center">This is a backend built on Node and Express To Track And Manage Your Expenses</h3>
+# Subscription Tracker Backend
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/https://www.linkedin.com/in/ananda-prem/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="https://www.linkedin.com/in/ananda-prem/" height="30" width="40" /></a>
-<a href="https://instagram.com/ananda_prem_777_" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="ananda_prem_777_" height="30" width="40" /></a>
-</p>
+Backend API for a **Subscription Tracker** app built with **Node.js + Express**.  
+Provides endpoints for **authentication**, **user management**, and **subscription management**.
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://aws.amazon.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="aws" width="40" height="40"/> </a> <a href="https://expressjs.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg" alt="express" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.mongodb.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a> <a href="https://nodejs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="nodejs" width="40" height="40"/> </a> </p>
+## Features
+
+- REST API with Express
+- Cookie parsing support
+- Centralized error handling middleware
+- MongoDB database connection
+- API route structure:
+  - `/api/v1/auth`
+  - `/api/v1/users`
+  - `/api/v1/subscriptions`
+
+## Tech Stack
+
+- **Node.js**
+- **Express**
+- **MongoDB**
+- **cookie-parser**
+- ESLint (project includes an ESLint config)
+
+## Project Structure (high-level)
+
+- `app.js` – Express app setup, middleware, routes, server start
+- `ROUTES/` – Route definitions (`auth`, `users`, `subscriptions`)
+- `controllers/` – Request handlers (business logic)
+- `models/` – Database models
+- `database/` – MongoDB connection logic
+- `middlewares/` – Custom middleware (errors, request protections, etc.)
+- `config/` – Environment configuration (ex: `PORT`)
+
+## Getting Started
+
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Configure environment variables
+
+This repo includes:
+- `.env.development.local`
+- `.env.production.local`
+
+Create/update your env file as needed for your environment (Mongo URI, PORT, etc).
+
+> Note: **Do not commit real secrets** (database credentials, API keys). Use `.env` locally and secret managers in production.
+
+### 3) Run the server
+
+Typical options (depends on your `package.json` scripts):
+
+```bash
+npm run dev
+```
+
+or
+
+```bash
+npm start
+```
+
+When running, the API should respond at:
+
+- `GET /` → `Welcome the the Subscription Tracker API`
+
+## API Routes
+
+Base path (from `app.js`):
+
+- `POST/GET ... /api/v1/auth` – Auth routes
+- `POST/GET ... /api/v1/users` – User routes
+- `POST/GET ... /api/v1/subscriptions` – Subscription routes
+
+> For exact request/response formats, check the route files inside `ROUTES/`.
+
+## Error Handling
+
+The app uses a custom error middleware registered after the routes:
+
+- `middlewares/error.middleware.js`
+
+So route handlers can forward errors to a centralized handler.
+
+## Notes / Recommendations
+
+- Consider removing `node_modules/` from the repository (best practice is to keep it out of git and rely on `package-lock.json` + `npm install`).
+- Add API documentation (OpenAPI/Swagger) for easier frontend integration.
+
+## Author
+
+APrem-7
